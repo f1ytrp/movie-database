@@ -3,7 +3,6 @@ import React from "react";
 const GlobalStyles: React.FC = () => {
     return (
         <style>{`
-      /* ========== Reset & Base Styles ========== */
       * {
         box-sizing: border-box;
         margin: 0;
@@ -227,7 +226,6 @@ const GlobalStyles: React.FC = () => {
         object-fit: cover;
       }
 
-      /* ========== Footer ========== */
       .footer {
         background-color: #1e293b;
         padding: 1.5rem 0;
@@ -237,7 +235,6 @@ const GlobalStyles: React.FC = () => {
         border-top: 1px solid #334155;
       }
 
-      /* ========== Titles & Status ========== */
       .page-title {
         font-size: 2.2rem;
         margin-bottom: 2rem;
@@ -255,10 +252,9 @@ const GlobalStyles: React.FC = () => {
         color: #f87171;
       }
 
-      /* ========== Movies Grid (CSS Grid) ========== */
       .movie-grid {
         display: grid;
-        grid-template-columns: repeat(5, 1fr); /* 5 per row on large screens */
+        grid-template-columns: repeat(5, 1fr);
         gap: 1.5rem;
       }
 
