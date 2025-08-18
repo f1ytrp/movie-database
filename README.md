@@ -1,5 +1,11 @@
 # React + TypeScript + Vite
 
+To run the project, copy the repo url and in the terminal do the following
+* git clone `repo-url` : This will clone the project locally
+* npm install  : This will install all the dependency necessary to run the project
+* npm run dev
+* Click on the localhost800 link to open the website in your browser
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
