@@ -1,5 +1,7 @@
 import React, {useState} from "react";
 import apiClient from "../api/axios.tsx";
+import type {Movie} from "../types.ts";
+import {useNavigate} from "react-router-dom";
 
 const SearchIcon = ({ style }: { style?: React.CSSProperties }) => (
     <svg
@@ -18,22 +20,35 @@ const SearchIcon = ({ style }: { style?: React.CSSProperties }) => (
     </svg>
 );
 
+interface HeaderProps {
+    setSearchResults: (results: Movie[]) => void;
+    setSearchQuery: (query: string) => void;
+    setIsLoading: (loading: boolean) => void;
+    setError: (error: string | null) => void;
+}
 
-const Header: React.FC = () => {
-    const [query, setQuery] = useState("");
-    const [results, setResults] = useState<any[]>([]);
+const Header: React.FC<HeaderProps> = ({setSearchResults, setSearchQuery, setIsLoading, setError,}) => {
+    const [input, setInput] = useState("");
+    const navigate = useNavigate();
 
     const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        if (!query.trim()) return;
+        if (!input.trim()) return;
+
+        setIsLoading(true);
+        setError(null);
 
         try {
-            const res = await apiClient.get("/search/movie", {
-                params: { query },
-            });
-            setResults(res.data.results || []);
+            const res = await apiClient.get(`/search/movie?query=${input}`, );
+            setSearchResults(res.data.results || []);
+            setSearchQuery(input);
+            navigate('/')
         } catch (error) {
             console.error("Error fetching search results:", error);
+            setError("Failed to fetch movies. Please try again.")
+            setSearchResults([]);
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -55,8 +70,8 @@ const Header: React.FC = () => {
                         type="text"
                         placeholder="Search movies..."
                         className="search-input"
-                        value={query}
-                        onChange={(e) => setQuery(e.target.value)}
+                        value={input}
+                        onChange={(e) => setInput(e.target.value)}
                     />
                 </form>
             </div>
@@ -65,7 +80,7 @@ const Header: React.FC = () => {
                 <div className="user-profile">
                     <div className="user-info">
                         <p className="user-greeting">Hello</p>
-                        <p className="user-name">Evan Miller</p>
+                        <p className="user-name">Aaditya Nair</p>
                     </div>
                     <img
                         src="https://placehold.co/40x40/34D399/1A202C?text=EM"

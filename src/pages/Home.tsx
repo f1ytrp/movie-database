@@ -1,45 +1,71 @@
 import React, { useState, useEffect } from 'react';
 import apiClient from '../api/axios.tsx';
-import type { Movie, MovieAPIResponse } from '../types.ts';
+import type { Movie } from '../types.ts';
 import MovieCard from '../component/MovieCard';
+import {useOutletContext} from "react-router-dom";
+
+interface ContextType {
+    searchResults: Movie[];
+    searchQuery: string;
+    isLoading: boolean;
+    error: string | null;
+}
+
+interface MovieAPIResponse {
+    results: Movie[];
+}
 
 const Home: React.FC = () => {
-    const [popularMovies, setPopularMovies] = useState<Movie[]>([]);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
+    const { searchResults, searchQuery, isLoading, error } = useOutletContext<ContextType>();
 
+    const [popularMovies, setPopularMovies] = useState<Movie[]>([]);
+    const [isPopularLoading, setIsPopularLoading] = useState(false);
+    const [popularError, setPopularError] = useState<string | null>(null);
     useEffect(() => {
         const fetchPopularMovies = async () => {
             try {
-                setLoading(true);
-                setError(null);
+                setIsPopularLoading(true);
+                setPopularError(null);
                 const response = await apiClient.get<MovieAPIResponse>('/movie/popular');
                 setPopularMovies(response.data.results);
             } catch (err) {
                 if (err instanceof Error) {
-                    setError(err.message);
+                    setPopularError(err.message);
                 } else {
-                    setError("An unknown error occurred.");
+                    setPopularError("An unknown error occurred.");
                 }
                 console.error("Failed to fetch popular movies:", err);
             } finally {
-                setLoading(false);
+                setIsPopularLoading(false);
             }
         };
-        fetchPopularMovies();
-    }, []);
+        if (!searchQuery) {
+            fetchPopularMovies();
+        }
+    }, [searchQuery]);
 
-    if (loading) return <div>Loading movies...</div>;
-    if (error) return <div>Error: {error}</div>;
+    const moviesToShow = searchQuery ? searchResults : popularMovies;
+    const pageTitle = searchQuery ? `Results for "${searchQuery}"` : "Popular Movies";
+    const hasMovies = moviesToShow.length > 0;
+
+    if (isLoading) return <div className="status-message">Searching...</div>;
+    if (error) return <div className="status-message error">Search Error: {error}</div>;
+
+    if (isPopularLoading) return <div className="status-message">Loading popular movies...</div>;
+    if (popularError) return <div className="status-message error">Error: {popularError}</div>;
 
     return (
         <div className="container">
-            <h1 className="page-title">Popular Movies</h1>
-            <div className="movie-grid">
-                {popularMovies.map((movie) => (
-                    <MovieCard key={movie.id} movie={movie} />
-                ))}
-            </div>
+            <h1 className="page-title">{pageTitle}</h1>
+            {hasMovies ? (
+                <div className="movie-grid">
+                    {moviesToShow.map((movie) => (
+                        <MovieCard key={movie.id} movie={movie} />
+                    ))}
+                </div>
+            ) : (
+                searchQuery && <div className="status-message">No movies found for "{searchQuery}".</div>
+            )}
         </div>
     );
 };
