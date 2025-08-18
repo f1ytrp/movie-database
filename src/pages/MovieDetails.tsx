@@ -4,14 +4,13 @@ import apiClient from '../api/axios.tsx';
 import type { MovieDetails as MovieDetailsType } from '../types';
 
 const MovieDetails: React.FC = () => {
-    const { id } = useParams<{ id: string }>(); // Get movie ID from URL
+    const { id } = useParams<{ id: string }>();
     const [movie, setMovie] = useState<MovieDetailsType | null>(null);
     const [loading, setLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if (!id) return;
-
         const fetchMovieDetails = async () => {
             try {
                 setLoading(true);
