@@ -331,7 +331,113 @@ const GlobalStyles: React.FC = () => {
       .card-rating {
         font-size: 0.9rem;
         color: #94a3b8;
-      }
+      },
+      .movie-details-container {
+          position: relative;
+          min-height: 100vh;
+          color: #f1f5f9;
+          font-family: 'Inter', sans-serif;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        
+        .backdrop {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background-size: cover;
+          background-position: center;
+          filter: brightness(0.4) blur(6px);
+          z-index: -2;
+        }
+        
+        .details-content {
+          display: flex;
+          gap: 2rem;
+          max-width: 1000px;
+          padding: 2rem;
+          background: rgba(30, 41, 59, 0.8); /* slate glass effect */
+          border-radius: 16px;
+          backdrop-filter: blur(10px);
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+        
+        .details-poster {
+          width: 300px;
+          border-radius: 12px;
+          box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+          object-fit: cover;
+          flex-shrink: 0;
+        }
+        
+        .details-info {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+        
+        .details-info h1 {
+          font-size: 2rem;
+          font-weight: 700;
+          color: #e2e8f0;
+        }
+        
+        .tagline {
+          font-style: italic;
+          color: #94a3b8;
+          font-size: 1rem;
+        }
+        
+        .genres {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+        
+        .genre-tag {
+          background: #475569;
+          color: #e2e8f0;
+          padding: 0.3rem 0.8rem;
+          border-radius: 20px;
+          font-size: 0.85rem;
+          transition: background 0.3s ease;
+        }
+        
+        .genre-tag:hover {
+          background: #64748b;
+        }
+        
+        .details-info h3 {
+          margin-top: 1rem;
+          font-size: 1.25rem;
+          color: #f8fafc;
+        }
+        
+        .details-info p {
+          line-height: 1.6;
+          color: #cbd5e1;
+        }
+        
+        .extra-details {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+          gap: 0.8rem;
+          margin-top: 1rem;
+        }
+        
+        .extra-details p {
+          font-size: 0.95rem;
+          background: #1e293b;
+          padding: 0.8rem;
+          border-radius: 10px;
+          color: #e2e8f0;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
     `}</style>
     );
 };

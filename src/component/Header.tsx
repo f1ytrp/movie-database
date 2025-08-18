@@ -1,4 +1,5 @@
-import React from "react";
+import React, {useState} from "react";
+import apiClient from "../api/axios.tsx";
 
 const SearchIcon = ({ style }: { style?: React.CSSProperties }) => (
     <svg
@@ -19,6 +20,23 @@ const SearchIcon = ({ style }: { style?: React.CSSProperties }) => (
 
 
 const Header: React.FC = () => {
+    const [query, setQuery] = useState("");
+    const [results, setResults] = useState<any[]>([]);
+
+    const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        if (!query.trim()) return;
+
+        try {
+            const res = await apiClient.get("/search/movie", {
+                params: { query },
+            });
+            setResults(res.data.results || []);
+        } catch (error) {
+            console.error("Error fetching search results:", error);
+        }
+    };
+
     return (
         <header className="header">
             <div className="header-left">
@@ -29,7 +47,7 @@ const Header: React.FC = () => {
             </div>
 
             <div className="header-middle">
-                <div className="search-wrapper">
+                <form onSubmit={handleSearch} className="search-wrapper">
                     <span className="search-icon-wrapper">
                       <SearchIcon />
                     </span>
@@ -37,8 +55,10 @@ const Header: React.FC = () => {
                         type="text"
                         placeholder="Search movies..."
                         className="search-input"
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
                     />
-                </div>
+                </form>
             </div>
 
             <div className="header-right">
